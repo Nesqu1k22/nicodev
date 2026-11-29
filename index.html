@@ -3,36 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nicolás de Paula — Full Stack Developer</title>
-  <meta name="description" content="Desarrollo webs a medida para PyMEs y startups en Argentina. Full Stack con React, Node.js y PostgreSQL." />
-  <meta property="og:title" content="Nicolás de Paula — Full Stack Developer" />
-  <meta property="og:description" content="Desarrollo webs a medida para negocios que quieren crecer." />
-  <meta property="og:image" content="assets/foto.png" />
+  <title>Nicolás de Paula, Full Stack Developer | Sistemas web a medida</title>
+  <meta name="description" content="Desarrollo sistemas y sitios web a medida para PyMEs y startups en Argentina. React, Next.js, Node.js, PostgreSQL y Supabase. Cuatro proyectos en producción." />
+  <meta name="author" content="Nicolás de Paula" />
+  <meta name="theme-color" content="#0A1628" />
+  <meta name="color-scheme" content="dark" />
+
+  <meta property="og:title" content="Nicolás de Paula, Full Stack Developer" />
+  <meta property="og:description" content="Sistemas y sitios web a medida para negocios que quieren crecer. Cuatro proyectos en producción." />
+  <meta property="og:image" content="assets/proyecto-corecampo.webp" />
+  <meta property="og:locale" content="es_AR" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/logo-icon.png" />
+  <link rel="icon" type="image/png" href="assets/favicon-180.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
   <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nicolás de Paula",
+    "alternateName": "NicoDev",
+    "jobTitle": "Full Stack Developer",
+    "description": "Desarrollador Full Stack especializado en sistemas y sitios web a medida para PyMEs y startups.",
+    "address": { "@type": "PostalAddress", "addressCountry": "AR" },
+    "knowsAbout": ["React", "Next.js", "Node.js", "PostgreSQL", "Supabase", "TypeScript"],
+    "sameAs": [
+      "https://github.com/nesqu1k22",
+      "https://sistema.nicodpdev.com/",
+      "https://dranataliafunk.com/",
+      "https://cyc.nicodpdev.com/",
+      "https://velociclo.nicodpdev.com/"
+    ]
+  }
+  </script>
 </head>
 <body>
 
-  <!-- SKIP LINK -->
+  <!-- Centinela del navbar: lo observa un IntersectionObserver, para no escuchar scroll -->
+  <div id="navSentinel" aria-hidden="true"></div>
+
   <a href="#main" class="skip-link">Ir al contenido principal</a>
 
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar" aria-label="Navegación principal">
     <div class="container navbar__inner">
-      <a href="#hero" class="navbar__logo" aria-label="NicoDev — inicio">
-        <img src="assets/logo.png" alt="NicoDev" class="navbar__logo-img" height="40" />
+      <a href="#hero" class="navbar__logo" aria-label="NicoDev, inicio">
+        <img src="assets/logo.webp" alt="NicoDev" class="navbar__logo-img" width="320" height="179" />
       </a>
       <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
       <ul class="navbar__links" id="navLinks" role="list">
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#encuesta">Tu proyecto</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#trabajos" data-spy="trabajos">Trabajos</a></li>
+        <li><a href="#sobre-mi" data-spy="sobre-mi">Sobre mí</a></li>
+        <li><a href="#proceso" data-spy="proceso">Proceso</a></li>
+        <li><a href="#encuesta" data-spy="encuesta">Tu proyecto</a></li>
         <li><a href="#contacto" class="navbar__cta">Contacto</a></li>
       </ul>
     </div>
@@ -40,147 +71,324 @@
 
   <main id="main">
 
-    <!-- HERO -->
+    <!-- ============ HERO ============ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="hero__orb hero__orb--1"></div>
-        <div class="hero__orb hero__orb--2"></div>
-      </div>
+      <div class="hero__rules" aria-hidden="true"></div>
       <div class="container hero__inner">
+
         <div class="hero__content">
-          <div class="hero__badge reveal" aria-label="Estado: disponible para proyectos">
-            <span class="hero__badge-dot" aria-hidden="true"></span>
-            Disponible para proyectos
+          <div class="hero__id reveal">
+            <img src="assets/foto.webp" alt="" class="hero__avatar" width="96" height="96" aria-hidden="true" />
+            <p class="hero__kicker">Nicolás de Paula <span aria-hidden="true">/</span> Full Stack Developer</p>
           </div>
-          <p class="hero__kicker reveal" aria-label="Rol profesional">Full Stack Developer</p>
+
           <h1 class="hero__title reveal" id="hero-title">
-            Hola,<br>soy <span class="hero__name">Nico</span>
+            El software que tu negocio
+            <span class="hero__title-accent">usa todos los días.</span>
           </h1>
+
           <p class="hero__tagline reveal">
-            Desarrollo webs a medida para negocios que quieren organizar sus datos, impulsar sus ventas o mostrar sus servicios.
+            Sitios y sistemas a medida para PyMEs y startups. Sin plantillas, sin vueltas.
           </p>
+
           <div class="hero__actions reveal">
-            <a href="#proyectos" class="btn btn--primary">Ver proyectos</a>
-            <a href="#contacto" class="btn btn--ghost">Contactame</a>
-          </div>
-          <div class="hero__stack reveal" aria-label="Tecnologías principales">
-            <span>React</span>
-            <span aria-hidden="true">·</span>
-            <span>Node.js</span>
-            <span aria-hidden="true">·</span>
-            <span>PostgreSQL</span>
-            <span aria-hidden="true">·</span>
-            <span>Supabase</span>
+            <a href="#trabajos" class="btn btn--primary">Ver trabajos</a>
+            <a href="#contacto" class="btn btn--ghost">Contacto</a>
           </div>
         </div>
-        <div class="hero__photo-wrap reveal" aria-hidden="true">
+
+        <div class="hero__photo-wrap reveal">
           <div class="hero__photo-frame">
-            <img src="assets/foto.png" alt="Nicolás de Paula, Full Stack Developer" class="hero__photo" width="320" height="400" />
+            <img src="assets/foto.webp" alt="Nicolás de Paula, Full Stack Developer" class="hero__photo" width="720" height="1081" />
           </div>
-          <div class="hero__photo-accent"></div>
+          <span class="hero__photo-rule" aria-hidden="true"></span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ RESUMEN: estado, stack y cifras ============ -->
+    <section class="resumen" aria-label="Disponibilidad, stack y resumen en números">
+      <div class="container">
+
+        <div class="resumen__strip reveal">
+          <p class="resumen__estado">
+            <span class="resumen__dot" aria-hidden="true"></span>
+            Disponible para proyectos
+          </p>
+          <ul class="resumen__stack" role="list" aria-label="Tecnologías principales">
+            <li>React / Next.js</li>
+            <li>Node.js</li>
+            <li>PostgreSQL</li>
+            <li>Supabase</li>
+            <li>TypeScript</li>
+          </ul>
+        </div>
+
+        <dl class="cifras">
+          <div class="cifra reveal">
+            <dt class="cifra__label">Proyectos en producción</dt>
+            <dd class="cifra__valor">4</dd>
+          </div>
+          <div class="cifra reveal">
+            <dt class="cifra__label">Años desarrollando</dt>
+            <dd class="cifra__valor">3</dd>
+          </div>
+          <div class="cifra reveal">
+            <dt class="cifra__label">Rubros</dt>
+            <dd class="cifra__valor">4</dd>
+            <dd class="cifra__pie">Agro, salud, retail, gastronomía</dd>
+          </div>
+          <div class="cifra reveal">
+            <dt class="cifra__label">Tiempo de respuesta</dt>
+            <dd class="cifra__valor">&lt;24 h</dd>
+          </div>
+        </dl>
+
+      </div>
+    </section>
+
+    <!-- ============ TRABAJOS ============ -->
+    <section class="section trabajos" id="trabajos" aria-labelledby="trabajos-title">
+      <div class="container">
+
+        <header class="section__head reveal">
+          <h2 class="section__title" id="trabajos-title">Trabajos</h2>
+          <p class="section__lead">
+            Cuatro sistemas funcionando hoy, con clientes reales usándolos.
+            Uno de ellos es producto propio.
+          </p>
+        </header>
+
+        <!-- Destacado: CoreCampo -->
+        <article class="destacado reveal" aria-labelledby="destacado-title">
+          <div class="destacado__meta">
+            <p class="destacado__chip">Producto propio</p>
+            <h3 class="destacado__title" id="destacado-title">CoreCampo</h3>
+            <p class="destacado__desc">
+              Sistema de gestión para el agrónomo asesor independiente. Junta en un solo lugar
+              las órdenes de aplicación, los lotes dibujados sobre foto satelital y la cuenta
+              corriente de cada cliente, para usarse desde el celular en el campo.
+            </p>
+            <ul class="destacado__lista" role="list">
+              <li>Lotes dibujados sobre imagen satelital, con las hectáreas calculadas solas</li>
+              <li>El contratista abre la orden con un link de WhatsApp, sin usuario ni clave</li>
+              <li>Cuenta corriente en dólares, cobrando en pesos con su tipo de cambio</li>
+              <li>Dosis variable con NDVI de Sentinel-2, exportable a shapefile o ISO-XML</li>
+            </ul>
+            <div class="tags" aria-label="Rubro y tecnologías">
+              <span>Agro</span><span>Next.js 15</span><span>TypeScript</span>
+              <span>Supabase</span><span>PostGIS</span><span>MapLibre GL</span>
+            </div>
+            <a href="https://sistema.nicodpdev.com/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+              Ver proyecto
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="destacado__shots">
+            <figure class="destacado__shot destacado__shot--main">
+              <img src="assets/proyecto-corecampo.webp" alt="Panel de inicio de CoreCampo con deuda de clientes, órdenes abiertas, cobros del mes y gráfico de ventas" width="1600" height="1000" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="destacado__shot destacado__shot--inset">
+              <img src="assets/proyecto-corecampo-mapa.webp" alt="Mapa satelital de CoreCampo con cuatro lotes delimitados y sus hectáreas" width="1464" height="729" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+        </article>
+
+        <!-- Clientes: dos tarjetas y una ancha, para romper la fila de tres iguales -->
+        <ul class="trabajos__grid" role="list">
+
+          <li class="trabajo reveal">
+            <a class="trabajo__link" href="https://dranataliafunk.com/" target="_blank" rel="noopener noreferrer">
+              <span class="trabajo__shot">
+                <img src="assets/proyecto-dra-natalia.webp" alt="Sitio web de la Dra. Natalia Funk" width="1400" height="788" loading="lazy" decoding="async" />
+              </span>
+              <span class="trabajo__body">
+                <span class="trabajo__eyebrow">Cliente <span aria-hidden="true">·</span> Salud</span>
+                <span class="trabajo__title">Dra. Natalia Funk</span>
+                <span class="trabajo__desc">
+                  Sitio profesional con turnos online, pagos y panel propio. Centraliza la
+                  información para los pacientes y descarga las consultas repetidas.
+                </span>
+                <span class="tags" aria-label="Tecnologías usadas">
+                  <span>Next.js</span><span>Supabase</span><span>Mercado Pago</span>
+                </span>
+                <span class="trabajo__cta">
+                  Ver proyecto
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </span>
+              </span>
+            </a>
+          </li>
+
+          <li class="trabajo reveal">
+            <a class="trabajo__link" href="https://cyc.nicodpdev.com/" target="_blank" rel="noopener noreferrer">
+              <span class="trabajo__shot">
+                <img src="assets/proyecto-cyc.webp" alt="Sitio web de Corte &amp; Cepa × Cuatro de Copas" width="1400" height="788" loading="lazy" decoding="async" />
+              </span>
+              <span class="trabajo__body">
+                <span class="trabajo__eyebrow">Cliente <span aria-hidden="true">·</span> Gastronomía</span>
+                <span class="trabajo__title">Corte &amp; Cepa × Cuatro de Copas</span>
+                <span class="trabajo__desc">
+                  Carnicería boutique y vinoteca de autor en Conesa, Río Negro. Cortes premium
+                  y vinos patagónicos con guía de maridaje, ubicación y contacto por WhatsApp.
+                </span>
+                <span class="tags" aria-label="Tecnologías usadas">
+                  <span>React</span><span>Node.js</span>
+                </span>
+                <span class="trabajo__cta">
+                  Ver proyecto
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </span>
+              </span>
+            </a>
+          </li>
+
+          <li class="trabajo trabajo--ancho reveal">
+            <a class="trabajo__link" href="https://velociclo.nicodpdev.com/" target="_blank" rel="noopener noreferrer">
+              <span class="trabajo__shot">
+                <img src="assets/proyecto-velociclo.webp" alt="Tienda online de VeloCiclos" width="1400" height="788" loading="lazy" decoding="async" />
+              </span>
+              <span class="trabajo__body">
+                <span class="trabajo__eyebrow">Cliente <span aria-hidden="true">·</span> E-commerce</span>
+                <span class="trabajo__title">VeloCiclos</span>
+                <span class="trabajo__desc">
+                  Bicicletas y repuestos con catálogo filtrable, calculadora de presupuesto para
+                  servicio técnico, mapa de sucursales y panel de administración propio.
+                </span>
+                <span class="tags" aria-label="Tecnologías usadas">
+                  <span>React</span><span>Node.js</span>
+                </span>
+                <span class="trabajo__cta">
+                  Ver proyecto
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </span>
+              </span>
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section class="section section--alt sobre-mi" id="sobre-mi" aria-labelledby="sobre-mi-title">
+      <div class="container sobre-mi__inner">
+        <h2 class="section__title reveal" id="sobre-mi-title">Quién soy y cómo trabajo</h2>
+        <div class="sobre-mi__cuerpo reveal">
+          <p>
+            Soy Nico, desarrollador Full Stack con 3 años construyendo soluciones web a medida
+            para PyMEs y startups.
+          </p>
+          <p>
+            Entiendo el negocio antes de escribir una línea de código. Cada proyecto arranca por
+            el problema real: la planilla que nadie quiere mantener, el turno que se pierde por
+            WhatsApp, la venta que no entra. Recién después aparece la tecnología.
+          </p>
+          <p>
+            Trabajo con React, Next.js, Node.js, PostgreSQL y Supabase: stack moderno, estable
+            y que se puede escalar sin rehacer todo.
+          </p>
+        </div>
+        <div class="sobre-mi__techs reveal" aria-label="Stack tecnológico">
+          <span class="tech-item">React / Next.js</span>
+          <span class="tech-item">TypeScript</span>
+          <span class="tech-item">Node.js / Express</span>
+          <span class="tech-item">PostgreSQL</span>
+          <span class="tech-item">Supabase</span>
+          <span class="tech-item">PostGIS / MapLibre</span>
         </div>
       </div>
     </section>
 
-    <!-- SOBRE MÍ -->
-    <section class="section sobre-mi" id="sobre-mi" aria-labelledby="sobre-mi-title">
+    <!-- ============ PROCESO ============ -->
+    <section class="section proceso" id="proceso" aria-labelledby="proceso-title">
       <div class="container">
-        <div class="sobre-mi__inner">
-          <div class="sobre-mi__left reveal">
-            <h2 class="section__title" id="sobre-mi-title">Quién soy<br>y cómo trabajo</h2>
-          </div>
-          <div class="sobre-mi__right reveal">
-            <p>Soy Nico, desarrollador Full Stack con 3 años de experiencia creando soluciones web a medida para PyMEs y startups.</p>
-            <p>Me enfoco en entender el negocio antes de escribir una línea de código. Trabajo con React, Node.js, PostgreSQL y Supabase: tecnologías modernas, confiables y escalables.</p>
-            <p>Si tu negocio necesita una web que realmente funcione para vos, podemos hablar.</p>
-            <div class="sobre-mi__techs" aria-label="Stack tecnológico">
-              <span class="tech-item">React / Next.js</span>
-              <span class="tech-item">Node.js / Express</span>
-              <span class="tech-item">PostgreSQL</span>
-              <span class="tech-item">Supabase</span>
-              <span class="tech-item">HTML / CSS / JS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        <header class="section__head reveal">
+          <h2 class="section__title" id="proceso-title">Cómo trabajo</h2>
+          <p class="section__lead">Un proceso claro, iterativo y sin sorpresas de principio a fin.</p>
+        </header>
 
-    <!-- PROCESO / ROADMAP -->
-    <section class="section section--alt proceso" id="proceso" aria-labelledby="proceso-title">
-      <div class="container">
-        <div class="proceso__header">
-          <h2 class="section__title section__title--center reveal" id="proceso-title">Cómo trabajo</h2>
-          <p class="proceso__intro reveal">Un proceso claro, iterativo y sin sorpresas de principio a fin.</p>
-        </div>
-        <ol class="roadmap" role="list" aria-label="Etapas del proceso de trabajo">
-          <li class="roadmap__step reveal">
-            <div class="roadmap__dot" aria-hidden="true"><span>01</span></div>
-            <div class="roadmap__text">
-              <h3 class="roadmap__step-title">Consulta inicial</h3>
-              <p class="roadmap__step-desc">Entiendo tu negocio, tus objetivos y el problema real a resolver.</p>
+        <ol class="proceso__list" role="list">
+          <li class="proceso__row reveal">
+            <span class="proceso__num" aria-hidden="true">01</span>
+            <div class="proceso__body">
+              <h3 class="proceso__row-title">Consulta inicial</h3>
+              <p class="proceso__row-desc">Entiendo tu negocio, tus objetivos y el problema real a resolver.</p>
             </div>
           </li>
-          <li class="roadmap__step reveal">
-            <div class="roadmap__dot" aria-hidden="true"><span>02</span></div>
-            <div class="roadmap__text">
-              <h3 class="roadmap__step-title">Propuesta</h3>
-              <p class="roadmap__step-desc">Diseño una solución a medida con presupuesto y tiempos claros.</p>
+          <li class="proceso__row reveal">
+            <span class="proceso__num" aria-hidden="true">02</span>
+            <div class="proceso__body">
+              <h3 class="proceso__row-title">Propuesta</h3>
+              <p class="proceso__row-desc">Alcance, presupuesto y plazos por escrito antes de empezar. Sin letra chica.</p>
             </div>
           </li>
-          <li class="roadmap__step reveal">
-            <div class="roadmap__dot" aria-hidden="true"><span>03</span></div>
-            <div class="roadmap__text">
-              <h3 class="roadmap__step-title">Diseño</h3>
-              <p class="roadmap__step-desc">Prototipos visuales para validar antes de escribir código.</p>
+          <li class="proceso__row reveal">
+            <span class="proceso__num" aria-hidden="true">03</span>
+            <div class="proceso__body">
+              <h3 class="proceso__row-title">Diseño</h3>
+              <p class="proceso__row-desc">Prototipos visuales para validar las pantallas antes de escribir código.</p>
             </div>
           </li>
-          <li class="roadmap__step reveal">
-            <div class="roadmap__dot" aria-hidden="true"><span>04</span></div>
-            <div class="roadmap__text">
-              <h3 class="roadmap__step-title">Desarrollo</h3>
-              <p class="roadmap__step-desc">Código limpio y escalable. Actualizaciones frecuentes.</p>
+          <li class="proceso__row reveal">
+            <span class="proceso__num" aria-hidden="true">04</span>
+            <div class="proceso__body">
+              <h3 class="proceso__row-title">Desarrollo</h3>
+              <p class="proceso__row-desc">Código limpio y escalable, con entregas parciales para que veas el avance.</p>
             </div>
           </li>
-          <li class="roadmap__step reveal">
-            <div class="roadmap__dot" aria-hidden="true"><span>05</span></div>
-            <div class="roadmap__text">
-              <h3 class="roadmap__step-title">Lanzamiento</h3>
-              <p class="roadmap__step-desc">Deploy, pruebas finales y entrega del proyecto funcionando.</p>
+          <li class="proceso__row reveal">
+            <span class="proceso__num" aria-hidden="true">05</span>
+            <div class="proceso__body">
+              <h3 class="proceso__row-title">Lanzamiento</h3>
+              <p class="proceso__row-desc">Deploy, dominio, pruebas finales y el proyecto andando en producción.</p>
             </div>
           </li>
-          <li class="roadmap__step reveal">
-            <div class="roadmap__dot" aria-hidden="true"><span>06</span></div>
-            <div class="roadmap__text">
-              <h3 class="roadmap__step-title">Soporte</h3>
-              <p class="roadmap__step-desc">Acompañamiento post-lanzamiento para ajustes y mejoras.</p>
+          <li class="proceso__row reveal">
+            <span class="proceso__num" aria-hidden="true">06</span>
+            <div class="proceso__body">
+              <h3 class="proceso__row-title">Soporte</h3>
+              <p class="proceso__row-desc">Acompañamiento posterior para ajustes, mejoras y lo que vaya surgiendo.</p>
             </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ENCUESTA / TU PROYECTO -->
-    <section class="section encuesta-section" id="encuesta" aria-labelledby="encuesta-title">
+    <!-- ============ ENCUESTA ============ -->
+    <section class="section section--alt encuesta-section" id="encuesta" aria-labelledby="encuesta-title">
       <div class="container">
-        <div class="encuesta-section__header">
-          <h2 class="section__title section__title--center reveal" id="encuesta-title">¿Tenés un proyecto?</h2>
-          <p class="encuesta-section__subtitle reveal">Contame tu idea en 2 minutos. Te armo un mensaje para WhatsApp con todo listo.</p>
-        </div>
+        <header class="section__head section__head--center reveal">
+          <h2 class="section__title" id="encuesta-title">¿Tenés un proyecto?</h2>
+          <p class="section__lead">Contame tu idea en 2 minutos. Te armo un mensaje para WhatsApp con todo listo.</p>
+        </header>
+
         <div class="enc-card reveal" role="region" aria-label="Encuesta de contacto">
           <div class="enc-progress-wrap" id="encProgressWrap">
             <div class="enc-progress-bar" id="encBar" role="progressbar" aria-label="Progreso" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"></div>
           </div>
           <p class="enc-step-label" id="encLabel" aria-live="polite">Paso 1 de 6</p>
           <form id="encForm" class="enc-form" novalidate></form>
+          <p class="enc-error" id="encError" role="alert" hidden>Elegí una opción para continuar.</p>
           <div class="enc-nav" id="encNav">
             <button type="button" class="btn btn--ghost enc-btn-back" id="encBack" disabled aria-label="Volver al paso anterior">← Atrás</button>
             <button type="button" class="btn btn--primary enc-btn-next" id="encNext">Siguiente →</button>
           </div>
           <div class="enc-success" id="encSuccess" hidden aria-live="assertive">
             <div class="enc-success__icon" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <h3 class="enc-success__title">¡Listo!</h3>
+            <h3 class="enc-success__title">Listo</h3>
             <p class="enc-success__desc">Tu mensaje fue preparado. WhatsApp se va a abrir con toda la información. Te respondo en menos de 24 hs.</p>
             <button type="button" class="btn btn--ghost" id="encReset">Empezar de nuevo</button>
           </div>
@@ -188,104 +396,12 @@
       </div>
     </section>
 
-    <!-- PROYECTOS -->
-    <section class="section proyectos" id="proyectos" aria-labelledby="proyectos-title">
-      <div class="container">
-        <h2 class="section__title reveal" id="proyectos-title">Trabajos recientes</h2>
-        <article class="proyecto-feature reveal" aria-label="Proyecto: Dra. Natalia Funk">
-          <div class="proyecto-feature__preview">
-            <img
-              src="assets/proyecto-dra-natalia.png"
-              alt="Sitio web de la Dra. Natalia Funk — especialista médica"
-              class="proyecto-feature__img"
-              width="800"
-              height="500"
-              loading="lazy"
-              onerror="this.parentElement.classList.add('no-img')"
-            />
-          </div>
-          <div class="proyecto-feature__meta">
-            <p class="proyecto-feature__client">Cliente</p>
-            <h3 class="proyecto-feature__title">Dra. Natalia Funk</h3>
-            <p class="proyecto-feature__desc">Sitio web profesional para médica especialista. Presenta sus especialidades, centraliza la información para sus pacientes y gestiona consultas frecuentes.</p>
-            <div class="proyecto-feature__tags" aria-label="Tecnologías usadas">
-              <span>React</span>
-              <span>Supabase</span>
-              <span>Node.js</span>
-            </div>
-            <a href="https://dranataliafunk.com/" target="_blank" rel="noopener noreferrer" class="btn btn--primary proyecto-feature__cta">
-              Ver proyecto
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-        <article class="proyecto-feature reveal" aria-label="Proyecto: Corte & Cepa × Cuatro de Copas">
-          <div class="proyecto-feature__preview">
-            <img
-              src="assets/proyecto-cyc.png"
-              alt="Sitio web de Corte & Cepa × Cuatro de Copas — carnicería boutique y vinoteca de autor"
-              class="proyecto-feature__img"
-              width="800"
-              height="500"
-              loading="lazy"
-              onerror="this.parentElement.classList.add('no-img')"
-            />
-          </div>
-          <div class="proyecto-feature__meta">
-            <p class="proyecto-feature__client">Cliente</p>
-            <h3 class="proyecto-feature__title">Corte & Cepa × Cuatro de Copas</h3>
-            <p class="proyecto-feature__desc">Sitio web para carnicería boutique y vinoteca de autor en Conesa, Río Negro. Presenta cortes premium y vinos patagónicos con guía de maridaje, ubicación y contacto directo por WhatsApp.</p>
-            <div class="proyecto-feature__tags" aria-label="Tecnologías usadas">
-              <span>React</span>
-              <span>Node.js</span>
-            </div>
-            <a href="https://cyc.nicodpdev.com/" target="_blank" rel="noopener noreferrer" class="btn btn--primary proyecto-feature__cta">
-              Ver proyecto
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-        <article class="proyecto-feature reveal" aria-label="Proyecto: VeloCiclos">
-          <div class="proyecto-feature__preview">
-            <img
-              src="assets/proyecto-velociclo.png"
-              alt="Sitio web de VeloCiclos — bicicletería online"
-              class="proyecto-feature__img"
-              width="800"
-              height="500"
-              loading="lazy"
-              onerror="this.parentElement.classList.add('no-img')"
-            />
-          </div>
-          <div class="proyecto-feature__meta">
-            <p class="proyecto-feature__client">Cliente</p>
-            <h3 class="proyecto-feature__title">VeloCiclos</h3>
-            <p class="proyecto-feature__desc">Tienda online de bicicletas y repuestos con catálogo filtrable, calculadora de presupuesto para servicio técnico y mapa de sucursales. Incluye panel de administración propio.</p>
-            <div class="proyecto-feature__tags" aria-label="Tecnologías usadas">
-              <span>React</span>
-              <span>Node.js</span>
-            </div>
-            <a href="https://velociclo.nicodpdev.com/" target="_blank" rel="noopener noreferrer" class="btn btn--primary proyecto-feature__cta">
-              Ver proyecto
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="section section--alt contacto" id="contacto" aria-labelledby="contacto-title">
+    <!-- ============ CONTACTO ============ -->
+    <section class="section contacto" id="contacto" aria-labelledby="contacto-title">
       <div class="container contacto__inner">
         <div class="contacto__text reveal">
-          <h2 class="section__title" id="contacto-title">¿Tenés un proyecto<br>en mente?</h2>
-          <p>Contame tu idea. Te respondo en menos de 24 horas, sin compromiso.</p>
+          <h2 class="section__title" id="contacto-title">Hablemos de tu proyecto</h2>
+          <p>Contame tu idea. Te respondo en menos de 24 horas, sin compromiso y sin costo.</p>
         </div>
         <div class="contacto__actions reveal">
           <a href="https://wa.me/543525502606" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
@@ -295,7 +411,7 @@
             WhatsApp
           </a>
           <a href="mailto:depaulanicolas22222@gmail.com" class="btn btn--primary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/>
             </svg>
             Enviar email
@@ -309,8 +425,8 @@
   <!-- FOOTER -->
   <footer class="footer" role="contentinfo">
     <div class="container footer__inner">
-      <a href="#hero" class="footer__logo" aria-label="NicoDev — volver al inicio">
-        <img src="assets/logo.png" alt="NicoDev" class="footer__logo-img" height="64" />
+      <a href="#hero" class="footer__logo" aria-label="NicoDev, volver al inicio">
+        <img src="assets/logo.webp" alt="NicoDev" class="footer__logo-img" width="320" height="179" loading="lazy" />
       </a>
       <nav class="footer__nav" aria-label="Links de contacto">
         <a href="https://github.com/nesqu1k22" target="_blank" rel="noopener noreferrer" class="footer__icon" aria-label="GitHub">
@@ -324,7 +440,7 @@
           </svg>
         </a>
         <a href="mailto:depaulanicolas22222@gmail.com" class="footer__icon" aria-label="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/>
           </svg>
         </a>
@@ -332,7 +448,7 @@
     </div>
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
-        <span>© 2025 Nicolás de Paula</span>
+        <span>© <span id="year">2026</span> Nicolás de Paula</span>
         <span>Hecho en Argentina</span>
       </div>
     </div>
