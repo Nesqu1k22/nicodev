@@ -1,0 +1,15 @@
+# El auto-deploy de Git publica el repo entero en public_html, no solo lo que
+# el sitio usa. Acá se cierran los archivos de trabajo que no son parte de la web.
+
+RewriteEngine On
+
+# Markdown: DESIGN.md, PRODUCT.md y cualquier nota que entre despues
+RewriteRule \.md$ - [R=404,L]
+
+# Especificaciones internas
+RewriteRule ^docs(/|$) - [R=404,L]
+
+# Dotfiles y carpetas ocultas: .gitignore, .git y este mismo archivo.
+# Se exceptua .well-known, que lo usa la renovacion del certificado.
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (^|/)\. - [R=404,L]
