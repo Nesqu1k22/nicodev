@@ -1,8 +1,12 @@
-// Navbar scroll
+// Navbar: un centinela observado, en vez de escuchar cada frame de scroll
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 50);
-}, { passive: true });
+const navSentinel = document.getElementById('navSentinel');
+
+if (navSentinel) {
+  new IntersectionObserver(([entry]) => {
+    navbar.classList.toggle('scrolled', !entry.isIntersecting);
+  }, { threshold: 0 }).observe(navSentinel);
+}
 
 // Mobile menu
 const navToggle = document.getElementById('navToggle');
@@ -36,6 +40,30 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+// Año del footer, para que no quede viejo
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// Link activo del navbar según la sección visible
+const spyLinks = [...document.querySelectorAll('.navbar__links a[data-spy]')];
+const spySections = spyLinks
+  .map(a => document.getElementById(a.dataset.spy))
+  .filter(Boolean);
+
+if (spySections.length) {
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = spyLinks.find(a => a.dataset.spy === entry.target.id);
+      if (!link) return;
+      link.classList.toggle('is-active', entry.isIntersecting);
+      if (entry.isIntersecting) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+  spySections.forEach(s => spyObserver.observe(s));
+}
+
 // ============================================
 //  ENCUESTA STEPPER
 // ============================================
@@ -64,7 +92,7 @@ const encuestaSteps = [
     question: '¿Cuál es tu presupuesto estimado?',
     options: [
       { value: 'Hasta $500.000 ARS',          label: 'Hasta $500.000 ARS' },
-      { value: '$500.000 – $1.500.000 ARS',   label: '$500.000 – $1.500.000 ARS' },
+      { value: '$500.000 a $1.500.000 ARS',   label: '$500.000 a $1.500.000 ARS' },
       { value: 'Más de $1.500.000 ARS',       label: 'Más de $1.500.000 ARS' },
       { value: 'Prefiero consultarlo',         label: 'Prefiero consultarlo' },
     ]
@@ -113,6 +141,7 @@ const encBar        = document.getElementById('encBar');
 const encLabel      = document.getElementById('encLabel');
 const encNav        = document.getElementById('encNav');
 const encSuccess    = document.getElementById('encSuccess');
+const encError      = document.getElementById('encError');
 const encReset      = document.getElementById('encReset');
 const encProgWrap   = document.getElementById('encProgressWrap');
 
@@ -121,6 +150,8 @@ if (encForm) {
     const step  = encuestaSteps[idx];
     const total = encuestaSteps.length;
     const saved = encState.answers[step.id];
+
+    if (encError) encError.hidden = true;
 
     encBar.style.width = ((idx + 1) / total * 100) + '%';
     encBar.setAttribute('aria-valuenow', idx + 1);
@@ -190,6 +221,8 @@ if (encForm) {
   encNext.addEventListener('click', () => {
     const sel = encGetSelected();
     if (!sel) {
+      // Mensaje visible y anunciado, no solo el shake
+      if (encError) encError.hidden = false;
       const opts = encForm.querySelector('.enc-options');
       if (opts && !reducedMotion) {
         opts.classList.add('enc-shake');
@@ -197,6 +230,7 @@ if (encForm) {
       }
       return;
     }
+    if (encError) encError.hidden = true;
     const step = encuestaSteps[encState.current];
     encState.answers[step.id] = sel;
 
