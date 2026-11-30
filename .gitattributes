@@ -1,0 +1,3 @@
+# Los hooks los ejecuta sh: con CRLF fallan con "bad interpreter"
+.githooks/** text eol=lf
+.htaccess    text eol=lf
