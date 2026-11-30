@@ -1,0 +1,14 @@
+#!/bin/sh
+# Mantiene al dia el ?v= de style.css y main.js en el HTML.
+# Se activa con:  git config core.hooksPath .githooks
+set -e
+
+raiz="$(git rev-parse --show-toplevel)"
+archivos="$(python "$raiz/.githooks/cache-bust.py")"
+
+[ -z "$archivos" ] && exit 0
+
+# Solo vuelve a stagear lo que el script realmente toco
+printf '%s\n' "$archivos" | while IFS= read -r f; do
+  [ -n "$f" ] && git -C "$raiz" add -- "$f"
+done
